@@ -1,0 +1,25 @@
+{
+  "name": "Sample fixed width customer export",
+  "inputFile": "input.txt",
+  "expectedOutputFile": "expected-output.txt",
+  "outputFile": "actual-output.txt",
+  "timeoutSeconds": 30,
+  "arguments": ["--input", "{input}", "--output", "{output}"],
+  "fixedWidth": {
+    "recordLength": 20,
+    "fields": [
+      { "name": "customerId", "start": 0, "length": 5 },
+      { "name": "name", "start": 5, "length": 10 },
+      { "name": "status", "start": 15, "length": 5 }
+    ]
+  },
+  "setupSqlFile": "setup.sql",
+  "cleanupSqlFile": "cleanup.sql",
+  "database": [
+    {
+      "name": "exported customer row",
+      "query": "SELECT CustomerId, Status FROM dbo.Customer WHERE CustomerId = 'C0001'",
+      "rows": [{ "CustomerId": "C0001", "Status": "READY" }]
+    }
+  ]
+}

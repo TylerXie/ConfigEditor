@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="ConfigEditor.Tests/ConfigEditor.Tests.csproj" />
   <Project Path="ConfigEditor/ConfigEditor.csproj" />
+  <Project Path="Tester/src/TransformHarness.Tests/TransformHarness.Tests.csproj" />
 </Solution>
